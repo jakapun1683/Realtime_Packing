@@ -46,35 +46,45 @@
     <div class="flex-1 flex gap-3 2xl:gap-5 min-h-0">
         
         <!-- ================= ซ้าย: ตัวเลขสรุปผล (20%) ================= -->
-        <div class="w-1/5 flex flex-col gap-3 2xl:gap-5 h-full shrink-0">
+        <div class="w-1/5 flex flex-col gap-2.5 2xl:gap-4 h-full shrink-0">
             <!-- ออเดอร์ทั้งหมด -->
-            <div class="flex-1 bg-white rounded-2xl shadow-md border-l-8 border-blue-500 p-4 2xl:p-6 flex flex-col justify-center relative overflow-hidden group">
-                <i class="fas fa-box-open absolute -right-4 -bottom-4 text-7xl text-blue-50 opacity-50 transform group-hover:scale-110 transition-transform"></i>
-                <p class="text-slate-500 text-lg 2xl:text-xl font-bold mb-1 z-10">ออเดอร์ทั้งหมด</p>
-                <h3 class="text-7xl 2xl:text-8xl font-medium text-slate-800 z-10" id="totalOrders">0</h3>
+            <div class="flex-1 min-h-0 bg-white rounded-2xl shadow-md border-l-8 border-blue-500 p-3 px-4 2xl:p-5 flex flex-col justify-center relative overflow-hidden group">
+                <i class="fas fa-box-open absolute -right-4 -bottom-4 text-6xl 2xl:text-7xl text-blue-50 opacity-50 transform group-hover:scale-110 transition-transform"></i>
+                <p class="text-slate-500 text-base 2xl:text-xl font-bold mb-0.5 z-10">ออเดอร์ทั้งหมด</p>
+                <h3 class="text-5xl xl:text-6xl 2xl:text-7xl font-medium text-slate-800 leading-none z-10" id="totalOrders">0</h3>
             </div>
             
             <!-- แพ็คสำเร็จ -->
-            <div class="flex-1 bg-white rounded-2xl shadow-md border-l-8 border-emerald-500 p-4 2xl:p-6 flex flex-col justify-center relative overflow-hidden group">
-                <i class="fas fa-check-circle absolute -right-4 -bottom-4 text-7xl text-emerald-50 opacity-50 transform group-hover:scale-110 transition-transform"></i>
-                <p class="text-slate-500 text-lg 2xl:text-xl font-bold mb-1 z-10">แพ็คสำเร็จแล้ว</p>
-                <h3 class="text-7xl 2xl:text-8xl font-medium text-emerald-600 z-10" id="totalPacked">0</h3>
+            <div class="flex-1 min-h-0 bg-white rounded-2xl shadow-md border-l-8 border-emerald-500 p-3 px-4 2xl:p-5 flex flex-col justify-center relative overflow-hidden group">
+                <i class="fas fa-check-circle absolute -right-4 -bottom-4 text-6xl 2xl:text-7xl text-emerald-50 opacity-50 transform group-hover:scale-110 transition-transform"></i>
+                <p class="text-slate-500 text-base 2xl:text-xl font-bold mb-0.5 z-10">แพ็คสำเร็จแล้ว</p>
+                <h3 class="text-5xl xl:text-6xl 2xl:text-7xl font-medium text-emerald-600 leading-none z-10" id="totalPacked">0</h3>
             </div>
             
             <!-- รอแพ็ค -->
-            <div class="flex-1 bg-white rounded-2xl shadow-md border-l-8 border-rose-500 p-4 2xl:p-6 flex flex-col justify-center relative overflow-hidden group">
-                <i class="fas fa-clock absolute -right-4 -bottom-4 text-7xl text-rose-50 opacity-50 transform group-hover:scale-110 transition-transform"></i>
-                <p class="text-slate-500 text-lg 2xl:text-xl font-bold mb-1 z-10">รอแพ็ค (คงเหลือ)</p>
-                <h3 class="text-7xl 2xl:text-8xl font-medium text-rose-600 z-10" id="totalRemaining">0</h3>
+            <div class="flex-1 min-h-0 bg-white rounded-2xl shadow-md border-l-8 border-rose-500 p-3 px-4 2xl:p-5 flex flex-col justify-center relative overflow-hidden group">
+                <i class="fas fa-clock absolute -right-4 -bottom-4 text-6xl 2xl:text-7xl text-rose-50 opacity-50 transform group-hover:scale-110 transition-transform"></i>
+                <p class="text-slate-500 text-base 2xl:text-xl font-bold mb-0.5 z-10">รอแพ็ค (คงเหลือ)</p>
+                <h3 class="text-5xl xl:text-6xl 2xl:text-7xl font-medium text-rose-600 leading-none z-10" id="totalRemaining">0</h3>
+            </div>
+
+            <!-- Quotations (นับ Draft จากคอลัมน์ H) -->
+            <div id="quotationsCard" class="flex-1 min-h-0 bg-white rounded-2xl shadow-md border-l-8 border-amber-500 p-3 px-4 2xl:p-5 flex flex-col justify-center relative overflow-hidden group transition-colors">
+                <i class="fas fa-file-invoice absolute -right-4 -bottom-4 text-6xl 2xl:text-7xl text-amber-50 opacity-60 transform group-hover:scale-110 transition-transform"></i>
+                <div class="flex items-center justify-between gap-2 mb-0.5 z-10">
+                    <p class="text-slate-500 text-base 2xl:text-xl font-bold truncate">Quotations</p>
+                    <span id="quotationsBadge" class="hidden bg-amber-100 text-amber-700 text-xs 2xl:text-sm font-bold px-2.5 py-0.5 rounded-full border border-amber-200 animate-pulse shrink-0">Draft</span>
+                </div>
+                <h3 class="text-5xl xl:text-6xl 2xl:text-7xl font-medium text-slate-400 leading-none z-10" id="quotationsDraft">0</h3>
             </div>
             
             <!-- ความคืบหน้า -->
-            <div class="flex-1 bg-slate-800 rounded-2xl shadow-lg border border-slate-700 p-4 2xl:p-6 flex flex-col justify-center relative overflow-hidden">
-                <div class="flex justify-between items-end mb-3">
-                    <p class="text-slate-300 text-lg 2xl:text-xl font-bold">ความคืบหน้า</p>
-                    <h3 class="text-5xl 2xl:text-6xl font-medium text-white leading-none" id="progressPercentText">0%</h3>
+            <div class="flex-1 min-h-0 bg-slate-800 rounded-2xl shadow-lg border border-slate-700 p-3 px-4 2xl:p-5 flex flex-col justify-center relative overflow-hidden">
+                <div class="flex justify-between items-end mb-2">
+                    <p class="text-slate-300 text-base 2xl:text-xl font-bold">ความคืบหน้า</p>
+                    <h3 class="text-4xl xl:text-5xl 2xl:text-6xl font-medium text-white leading-none" id="progressPercentText">0%</h3>
                 </div>
-                <div class="w-full bg-slate-900 rounded-full h-4 2xl:h-5 shadow-inner p-1">
+                <div class="w-full bg-slate-900 rounded-full h-3.5 2xl:h-4 shadow-inner p-0.5">
                     <div id="progressBar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-1000 progress-bar-animated shadow-[0_0_10px_rgba(99,102,241,0.5)]" style="width: 0%"></div>
                 </div>
             </div>
@@ -83,7 +93,6 @@
         <!-- ================= กลาง: Platform & Peak Time (50%) ================= -->
         <div class="w-1/2 flex flex-col gap-3 2xl:gap-5 h-full shrink-0">
             <!-- Platform Gauges -->
-            <!-- flex-1 ทั้งคู่ = การ์ดนี้สูงครึ่งบนพอดี ทำให้ขอบบนของกราฟ Peak Time ตรงกับขอบบนการ์ด "รอแพ็ค" -->
             <div class="bg-white rounded-2xl p-3 2xl:p-4 shadow-md flex flex-col flex-1 border border-slate-200/60 min-h-0">
                 <h3 class="text-slate-800 font-bold flex items-center gap-2 mb-2 text-xl shrink-0">
                     <i class="fas fa-layer-group text-indigo-500"></i> สัดส่วนออเดอร์แยกตาม Platform
@@ -179,7 +188,7 @@
                 <div id="leaderboardList" class="flex-1 overflow-y-auto hide-scrollbar flex flex-col gap-1 pr-1 scroll-smooth pb-4">
                     <!-- List สร้างด้วย JS -->
                 </div>
-                 <div class="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent pointer-events-none rounded-b-2xl"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-white to-transparent pointer-events-none rounded-b-2xl"></div>
             </div>
             
         </div>
@@ -251,7 +260,7 @@
         };
 
         let manualUrl = store.get('packing_src_url_v2') || '';
-        let activeIdx = 0;   
+        let activeIdx = 0;
 
         function getSources() {
             if (!manualUrl) return SOURCES;
@@ -311,7 +320,8 @@
 
         function cleanURL(url) {
             if (!url) return '';
-            return url.replace(/^[\[\(]+|[\]\)]+$/g, '').trim().match(/(https?:\/\/[^\s]+)/g)?.[0] || url;
+            const match = url.replace(/^[\[\(]+|[\]\)]+$/g, '').trim().match(/(https?:\/\/[^\s]+)/g);
+            return (match && match[0]) ? match[0] : url;
         }
 
         function bust(url, extra) {
@@ -348,14 +358,19 @@
         }
 
         function loadJson(url) {
-            return fetch(bust(url), { cache: 'no-store' }).then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); });
+            return fetch(bust(url), { cache: 'no-store' }).then(res => {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            });
         }
 
         function loadCsv(url) {
             return new Promise((resolve, reject) => {
                 Papa.parse(bust(url), {
-                    download: true, header: true, skipEmptyLines: true,
-                    complete: r => resolve({ rows: r.data }),
+                    download: true,
+                    header: true,
+                    skipEmptyLines: true,
+                    complete: r => resolve({ rows: r.data, fields: (r.meta && r.meta.fields) || [] }),
                     error: e => reject(new Error((e && e.message) || 'CSV Error'))
                 });
             });
@@ -364,6 +379,25 @@
         function getCol(row, colName) {
             let key = Object.keys(row).find(k => k.trim().toLowerCase() === colName.toLowerCase());
             return key ? row[key] : '';
+        }
+
+        // ดึงค่าตามตำแหน่งคอลัมน์ (0=A, 1=B, ..., 7=H) รองรับทั้งกรณีมีและไม่มีหัวคอลัมน์
+        function getColByIndex(row, fields, colIndex) {
+            if (fields && fields.length > colIndex) {
+                const key = fields[colIndex];
+                return row[key] !== undefined ? row[key] : '';
+            }
+            if (fields && Array.isArray(row.__parsed_extra)) {
+                const extraIdx = colIndex - fields.length;
+                if (extraIdx >= 0 && extraIdx < row.__parsed_extra.length) {
+                    return row.__parsed_extra[extraIdx] || '';
+                }
+            }
+            const keys = Object.keys(row).filter(k => k !== '__parsed_extra');
+            if (keys.length > colIndex) {
+                return row[keys[colIndex]] !== undefined ? row[keys[colIndex]] : '';
+            }
+            return '';
         }
 
         function loadFrom(src) {
@@ -426,7 +460,7 @@
                     zeroCount = 0;
                     store.set('pk_zero_count', '0');
 
-                    if (data.rows) processRows(data.rows);
+                    if (data.rows) processRows(data.rows, data.fields);
                     else renderSummary(data);
 
                     activeIdx = manualUrl ? sources.indexOf(src) : 0;
@@ -448,6 +482,10 @@
 
         function renderSummary(s) {
             updateOverallStats(s.total, s.packed);
+            const draftVal = (s.quotationsDraft !== undefined)
+                ? s.quotationsDraft
+                : (s.draftCount !== undefined ? s.draftCount : (s.quotations || 0));
+            updateQuotations(draftVal);
             updateGauges(s.platforms);
 
             const couriers = {};
@@ -463,9 +501,9 @@
             updatePeakTimeChart(peak);
         }
 
-        function processRows(data) {
+        function processRows(data, fields) {
             try {
-                let total = 0, packed = 0;
+                let total = 0, packed = 0, quotationsDraft = 0;
                 let platforms = {
                     'Shopee': {p:0, r:0}, 'Tiktok': {p:0, r:0}, 
                     'Lazada': {p:0, r:0}, 'WalkIN': {p:0, r:0}
@@ -475,6 +513,12 @@
                 let peakTimes = {};
 
                 data.forEach(row => {
+                    // ตรวจสอบคอลัมน์ H (index 7) ว่าพบคำว่า Draft หรือไม่ (นับก่อนเช็ก Station เพื่อไม่พลาดแถวที่ Station ว่าง)
+                    let colHVal = (getColByIndex(row, fields, 7) || '').toString().trim();
+                    if (/\bdraft\b/i.test(colHVal)) {
+                        quotationsDraft++;
+                    }
+
                     let statusStr = (getCol(row, 'Station') || '').toString().trim();
                     if (statusStr === '') return;
 
@@ -515,6 +559,7 @@
                 });
 
                 updateOverallStats(total, packed);
+                updateQuotations(quotationsDraft);
                 updateGauges(platforms);
                 updateCourierList(couriers);
                 updateLeaderboard(packers);
@@ -541,7 +586,28 @@
             
             let percentText = formatPercent(packed, total);
             document.getElementById('progressPercentText').innerText = percentText;
-            document.getElementById('progressBar').style.width = (total > 0 ? (packed/total)*100 : 0) + '%';
+            document.getElementById('progressBar').style.width = (total > 0 ? (packed / total) * 100 : 0) + '%';
+        }
+
+        function updateQuotations(draftCount) {
+            draftCount = draftCount || 0;
+            const numEl = document.getElementById('quotationsDraft');
+            const badgeEl = document.getElementById('quotationsBadge');
+            const cardEl = document.getElementById('quotationsCard');
+
+            numEl.innerText = draftCount.toLocaleString();
+
+            if (draftCount > 0) {
+                badgeEl.classList.remove('hidden');
+                numEl.className = 'text-5xl xl:text-6xl 2xl:text-7xl font-medium text-amber-600 leading-none z-10';
+                cardEl.classList.add('bg-amber-50/40');
+                cardEl.classList.remove('bg-white');
+            } else {
+                badgeEl.classList.add('hidden');
+                numEl.className = 'text-5xl xl:text-6xl 2xl:text-7xl font-medium text-slate-400 leading-none z-10';
+                cardEl.classList.remove('bg-amber-50/40');
+                cardEl.classList.add('bg-white');
+            }
         }
 
         function updateGauges(plat) {
@@ -611,7 +677,7 @@
             
             let sorted = Object.entries(packers).sort((a, b) => b[1] - a[1]);
             
-            if(sorted.length === 0) {
+            if (sorted.length === 0) {
                 container.innerHTML = `<p class="text-slate-400 text-center py-4 font-medium">ยังไม่มีข้อมูล</p>`;
                 return;
             }
@@ -621,9 +687,16 @@
                 let rankStyle = 'bg-slate-100 text-slate-500 font-bold';
                 let rowStyle = 'hover:bg-slate-50';
                 
-                if (rank === 1) { rankStyle = 'bg-gradient-to-br from-yellow-300 to-yellow-500 text-white shadow-md font-black scale-110'; rowStyle = 'bg-yellow-50/50 border-l-4 border-yellow-400'; }
-                else if (rank === 2) { rankStyle = 'bg-gradient-to-br from-slate-300 to-slate-400 text-white shadow-md font-black'; rowStyle = 'bg-slate-50/80 border-l-4 border-slate-300'; }
-                else if (rank === 3) { rankStyle = 'bg-gradient-to-br from-orange-300 to-orange-500 text-white shadow-md font-black'; rowStyle = 'bg-orange-50/30 border-l-4 border-orange-300'; }
+                if (rank === 1) {
+                    rankStyle = 'bg-gradient-to-br from-yellow-300 to-yellow-500 text-white shadow-md font-black scale-110';
+                    rowStyle = 'bg-yellow-50/50 border-l-4 border-yellow-400';
+                } else if (rank === 2) {
+                    rankStyle = 'bg-gradient-to-br from-slate-300 to-slate-400 text-white shadow-md font-black';
+                    rowStyle = 'bg-slate-50/80 border-l-4 border-slate-300';
+                } else if (rank === 3) {
+                    rankStyle = 'bg-gradient-to-br from-orange-300 to-orange-500 text-white shadow-md font-black';
+                    rowStyle = 'bg-orange-50/30 border-l-4 border-orange-300';
+                }
 
                 let displayName = item[0].replace(/packing/i, '').trim();
 
@@ -716,7 +789,7 @@
             const el = document.getElementById(containerId);
             if (!el) return;
             
-            if(scrollIntervals[containerId]) clearInterval(scrollIntervals[containerId]);
+            if (scrollIntervals[containerId]) clearInterval(scrollIntervals[containerId]);
             el.scrollTop = 0;
             
             setTimeout(() => {
@@ -727,15 +800,14 @@
                 let isPaused = false;
                 
                 scrollIntervals[containerId] = setInterval(() => {
-                    if(isPaused) return;
+                    if (isPaused) return;
                     scrollPos += direction * 1;
                     el.scrollTop = scrollPos;
                     
                     if (scrollPos >= (el.scrollHeight - el.clientHeight)) {
                         isPaused = true; direction = -1;
                         setTimeout(() => { isPaused = false; }, 3000);
-                    } 
-                    else if (scrollPos <= 0) {
+                    } else if (scrollPos <= 0) {
                         isPaused = true; direction = 1;
                         setTimeout(() => { isPaused = false; }, 3000);
                     }
@@ -761,7 +833,7 @@
                     txt.innerText = serverTime; // สถานะแจ้งเตือนพิเศษ
                 } else {
                     const d = new Date();
-                    txt.innerText = `อัปเดต: ${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}:${d.getSeconds().toString().padStart(2,'0')}`;
+                    txt.innerText = `อัปเดต: ${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}:${d.getSeconds().toString().padStart(2, '0')}`;
                 }
             }
         }
@@ -796,12 +868,12 @@
 
         function saveSettings() {
             const urlInput = document.getElementById('csvURL').value.trim();
-            manualUrl = urlInput ? cleanURL(urlInput) : '';   
+            manualUrl = urlInput ? cleanURL(urlInput) : '';
             store.set('packing_src_url_v2', manualUrl);
             activeIdx = 0;
             
             let rate = parseInt(document.getElementById('refreshRate').value);
-            if(rate >= 3) {
+            if (rate >= 3) {
                 currentRefreshRate = rate;
                 store.set('packing_refresh_rate', String(currentRefreshRate));
             }
@@ -812,7 +884,7 @@
             closeSettings();
             
             clearInterval(countdownTimer);
-            for(let key in scrollIntervals) clearInterval(scrollIntervals[key]);
+            for (let key in scrollIntervals) clearInterval(scrollIntervals[key]);
             fetchData();
         }
 
